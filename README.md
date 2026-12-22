@@ -49,7 +49,7 @@ Neste perfil, compartilho os projetos que desenvolvo durante os estudos, aplican
   <img src="https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="VS Code" />
 </p>
 
-## Projeto em destaque
+## Projetos em destaque
 
 ### NJ Faz Tudo — Landing Page de Serviços Domésticos
 
@@ -71,6 +71,16 @@ Landing page desenvolvida para apresentar serviços domésticos de forma clara, 
   </a>
   <a href="https://github.com/Regitech95/nj-faz-tudo">
     <img src="https://img.shields.io/badge/Ver%20c%C3%B3digo-181717?style=for-the-badge&logo=github&logoColor=white" alt="Ver código no GitHub" />
+  </a>
+</p>
+
+### Aurimetrics — Portal de Automação de Relatórios
+
+Portal que transforma planilhas em dashboards automáticos para vendas, contabilidade e advocacia. Backend em Python/Flask com processamento em pandas, upload seguro com validação, testes automatizados e Docker.
+
+<p>
+  <a href="https://github.com/Regitech95/aurimetrics">
+    <img src="https://img.shields.io/badge/Ver%20c%C3%B3digo-181717?style=for-the-badge&logo=github&logoColor=white" alt="Ver código do Aurimetrics no GitHub" />
   </a>
 </p>
 
