@@ -1,5 +1,5 @@
 /* Cache do essencial para internet fraca. Troque a versão ao publicar mudanças. */
-var CACHE = "agenda-anti-falta-v1";
+var CACHE = "agenda-anti-falta-v2";
 var ARQUIVOS = ["./", "index.html", "estilo.css", "seguranca.css", "agenda-core.js", "script.js", "seguranca.js"];
 
 self.addEventListener("install", function (evento) {

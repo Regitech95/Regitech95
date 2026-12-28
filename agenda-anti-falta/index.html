@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agenda Anti-Falta — sinal, lembrete e agenda por profissional</title>
-<meta name="description" content="Sistema demonstrativo de agendamento para barbearia, salão e estética: sinal anti-falta por Pix ou link seguro da operadora, lembretes, agenda semanal por profissional e área do dono protegida.">
+<meta name="description" content="Sistema demonstrativo de agendamento para barbearia, salão e estética: sinal anti-falta por Pix ou link seguro da operadora, lembretes, lista de espera com encaixe ao cancelar, aniversariantes, agenda semanal por profissional e área do dono protegida.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
 <link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="seguranca.css">
@@ -27,7 +27,7 @@
     <div class="hero-texto">
       <p class="selo">Barbearia · Salão · Estética</p>
       <h1>Horário marcado é horário <em>respeitado</em>.</h1>
-      <p class="hero-sub">O cliente reserva, paga um sinal pequeno para garantir o horário e recebe lembrete antes. Quem precisa trocar, remarca com um toque — e a cadeira não fica vazia.</p>
+      <p class="hero-sub">O cliente reserva, paga um sinal pequeno para garantir o horário e recebe lembrete antes. Quem precisa trocar, remarca com um toque — e se alguém cancelar, a vaga é oferecida a quem estava na lista de espera. A cadeira não fica vazia.</p>
       <div class="hero-acoes">
         <a class="botao botao-principal" href="#agendar">Ver horários livres</a>
         <a class="botao botao-claro" href="#como-funciona">Como o sinal funciona</a>
@@ -36,6 +36,7 @@
         <li><strong>Sinal abatido</strong> no atendimento</li>
         <li><strong>Lembrete</strong> 24h e 2h antes</li>
         <li><strong>Remarcação</strong> sem constrangimento</li>
+        <li><strong>Lista de espera</strong> com encaixe ao cancelar</li>
       </ul>
     </div>
     <div class="hero-painel" aria-label="Resumo demonstrativo do dia">
@@ -54,7 +55,8 @@
       <article><span>1</span><h3>Reserva em 1 minuto</h3><p>Serviço, profissional e horário livre da semana — sem ligar e sem esperar resposta.</p></article>
       <article><span>2</span><h3>Sinal pequeno garante</h3><p>Um percentual do serviço, pago por Pix ou no link seguro da operadora. É abatido no dia.</p></article>
       <article><span>3</span><h3>Lembrete com saída fácil</h3><p>24h e 2h antes o cliente confirma ou remarca. Remarcando no prazo, o sinal vira crédito.</p></article>
-      <article><span>4</span><h3>Dono enxerga tudo</h3><p>Quem confirmou, quem está aguardando sinal e quanto já está protegido na agenda.</p></article>
+      <article><span>4</span><h3>Cancelou, encaixa o próximo</h3><p>Horário lotado entra na lista de espera. Se alguém cancelar, a vaga é oferecida ao primeiro da fila compatível, com mensagem pronta.</p></article>
+      <article><span>5</span><h3>Dono enxerga tudo</h3><p>Quem confirmou, quem aguarda sinal ou encaixe, quanto está protegido e quem faz aniversário no mês.</p></article>
     </div>
     <p class="regra">Regra clara antes de pagar: remarque ou cancele até <strong>4 horas antes</strong> e o sinal vira crédito para o próximo horário. A política de falta é definida pelo negócio e aparece na confirmação — sem letra miúda escondida.</p>
   </section>
@@ -87,6 +89,7 @@
         </div>
         <div id="grade-semana" class="grade-semana" aria-live="polite"></div>
         <p class="legenda"><span class="dot livre"></span> livre <span class="dot ocupado"></span> ocupado <span class="dot passou"></span> já passou / fechado</p>
+        <p class="legenda">O horário que você quer está ocupado? <a href="#lista-espera">Entre na lista de espera</a> — se abrir vaga compatível, avisamos você.</p>
       </fieldset>
       <fieldset>
         <legend>4 · Seus dados</legend>
@@ -95,6 +98,10 @@
         </label>
         <label>WhatsApp com DDD
           <input id="cliente-whatsapp" name="whatsapp" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(11) 98765-4321" required>
+        </label>
+        <label>Aniversário — dia/mês (opcional)
+          <input id="cliente-aniversario" name="aniversario" inputmode="numeric" maxlength="5" placeholder="15/03">
+          <small class="dica">Só dia e mês, sem ano — para a gente lembrar de você na data.</small>
         </label>
         <label>Observação (opcional)
           <input id="cliente-obs" name="obs" maxlength="160" placeholder="Ex.: primeira vez, alergia a produto…">
@@ -112,6 +119,39 @@
     </form>
 
     <section id="confirmacao" class="confirmacao" hidden aria-live="polite"></section>
+
+    <section id="lista-espera" class="lista-espera">
+      <h3>Horário lotado? Entre na lista de espera</h3>
+      <p class="secao-sub">Diga o serviço, o profissional e o dia/horário que você quer. Se alguém cancelar um horário compatível, a vaga é oferecida a quem entrou primeiro na fila. Ficar na lista é grátis — o sinal só é pedido se o encaixe for confirmado.</p>
+      <form id="form-espera" novalidate>
+        <div class="espera-grade">
+          <label>Serviço
+            <select id="espera-servico"></select>
+          </label>
+          <label>Profissional
+            <select id="espera-profissional"></select>
+          </label>
+          <label>Data desejada
+            <input id="espera-data" type="date" required>
+          </label>
+          <label>Horário desejado
+            <select id="espera-horario"></select>
+          </label>
+          <label>Nome
+            <input id="espera-nome" autocomplete="name" maxlength="80" required>
+          </label>
+          <label>WhatsApp com DDD
+            <input id="espera-whatsapp" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(11) 98765-4321" required>
+          </label>
+          <label>Aniversário — dia/mês (opcional)
+            <input id="espera-aniversario" inputmode="numeric" maxlength="5" placeholder="15/03">
+          </label>
+        </div>
+        <p id="espera-erro" class="erro" role="alert" hidden></p>
+        <button class="botao botao-principal" type="submit">Entrar na lista de espera</button>
+      </form>
+      <section id="espera-confirmacao" class="confirmacao" hidden aria-live="polite"></section>
+    </section>
   </section>
 
   <section id="meu-dia" class="secao">
@@ -120,18 +160,32 @@
     <div data-protecao-aviso></div>
     <div class="meu-dia-painel">
       <div class="cartoes" id="cartoes-resumo"></div>
+      <div id="aviso-encaixe" class="aviso-encaixe" hidden aria-live="polite"></div>
       <h3>Reservas feitas nesta demonstração</h3>
       <div id="lista-reservas"></div>
+      <h3>Lista de espera</h3>
+      <p class="secao-sub">Ao cancelar uma reserva, a vaga é oferecida automaticamente ao primeiro da fila compatível (mesmo profissional e data, horário desejado dentro da janela configurada). A mensagem de encaixe fica pronta para copiar e enviar — o encaixe só vira reserva quando você confirmar aqui.</p>
+      <div id="lista-espera-painel"></div>
+      <h3>Aniversariantes</h3>
+      <p class="secao-sub">Clientes que informaram dia/mês de aniversário no agendamento ou na lista de espera. A mensagem de parabéns fica pronta para copiar — sem prometer benefício que você não configurou.</p>
+      <div class="nichos" role="group" aria-label="Período dos aniversariantes">
+        <button type="button" data-aniversario-periodo="mes" aria-pressed="true">Este mês</button>
+        <button type="button" data-aniversario-periodo="semana" aria-pressed="false">Próximos 7 dias</button>
+      </div>
+      <div id="lista-aniversariantes"></div>
       <div class="acoes-dono">
         <button type="button" id="exportar-csv" class="botao">Exportar reservas (CSV)</button>
-        <button type="button" id="limpar-demo" class="botao botao-perigo">Apagar reservas de teste</button>
+        <button type="button" id="limpar-demo" class="botao botao-perigo">Apagar dados de teste</button>
       </div>
-      <h3>Configuração do sinal</h3>
+      <h3>Configuração</h3>
       <form id="form-config" class="config">
         <label>Sinal (% do serviço) <input id="cfg-percentual" type="number" min="0" max="100" step="5"></label>
         <label>Remarcar até (horas antes) <input id="cfg-remarcar" type="number" min="0" max="72" step="1"></label>
+        <label>Janela do encaixe (minutos) <input id="cfg-janela-espera" type="number" min="0" max="720" step="15"></label>
+        <label>Benefício de aniversário (opcional) <input id="cfg-aniversario-beneficio" type="text" maxlength="80" placeholder="Ex.: um tratamento de brinde no mês do aniversário"></label>
         <button type="submit" class="botao">Salvar configuração</button>
       </form>
+      <p class="nota-pagamento">Benefício de aniversário vazio = mensagem só de parabéns com convite, sem desconto prometido. Janela do encaixe: quantos minutos em volta do horário liberado ainda contam como horário compatível para quem espera.</p>
       <p class="nota-pagamento">Num negócio real, reservas, lembretes automáticos e confirmação de pagamento rodam no servidor, com o Pix/link da operadora conectado e aviso ao dono a cada reserva.</p>
     </div>
   </section>

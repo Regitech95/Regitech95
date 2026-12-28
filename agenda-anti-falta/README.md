@@ -25,9 +25,26 @@ não fica vazia por falta sem aviso.
   antes) com CONFIRMAR/REMARCAR, geradas a partir da reserva real
 - **Política clara antes de pagar**: remarcar/cancelar até 4h antes transforma
   o sinal em crédito; a regra aparece no resumo e na confirmação
+- **Lista de espera**: horário lotado, o cliente entra com nome, WhatsApp,
+  serviço, profissional, data e horário desejados (mesma validação do
+  agendamento, sem duplicar a mesma vaga); ficar na lista é grátis, o sinal
+  só é pedido se o encaixe for confirmado
+- **Encaixe automático ao cancelar**: cancelar uma reserva no painel oferece
+  a vaga ao primeiro da fila compatível — mesmo profissional e data, horário
+  desejado dentro da janela configurável (padrão 60 min) e serviço que cabe
+  na duração liberada. Gera a mensagem pronta de encaixe, marca o status
+  "encaixe oferecido" e, se a pessoa recusar, chama o próximo; o encaixe só
+  vira reserva quando o dono confirma a aceitação no painel
+- **Aniversário do cliente**: campo opcional só dia/mês (sem ano) no
+  agendamento e na lista de espera; o painel mostra aniversariantes do mês
+  ou dos próximos 7 dias, sem duplicar a mesma pessoa, com mensagem pronta
+  de parabéns e convite — benefício só é citado se o dono configurar um
+  texto; vazio, nenhum desconto é prometido
 - **Painel do dono ("Meu dia")**: confirmados, aguardando sinal, sinal já
-  garantido, valor a receber, lista de reservas, copiar lembrete, cancelar,
-  exportar CSV e ajustar percentual do sinal/prazo de remarcação
+  garantido, valor a receber, lista de espera, aniversariantes do mês,
+  lista de reservas, copiar lembrete, cancelar (com encaixe), exportar CSV
+  e ajustar percentual do sinal, prazo de remarcação, janela do encaixe e
+  benefício de aniversário
 - **Área do dono protegida**: senha forte, verificação em duas etapas (TOTP),
   códigos de recuperação, sessão que expira por inatividade, registro de
   acessos e desconectar de todos os aparelhos
@@ -90,12 +107,16 @@ node --test "tests/*.test.js"
 
 1. Troque marca, serviços, profissionais e horários em `script.js`
    (`NICHOS`, `horariosDoDia`) e os textos em `index.html`.
-2. Configure percentual/piso/teto do sinal e prazo de remarcação em
+2. Configure percentual/piso/teto do sinal, prazo de remarcação, janela do
+   encaixe da lista de espera e benefício de aniversário (opcional) em
    `agenda-core.js` (`CONFIG_PADRAO`) — ou pelo painel do dono.
 3. Conecte o Pix do negócio ou o link da operadora no passo de confirmação,
    com webhook verificado marcando a reserva como paga.
-4. Ligue agenda, lembretes automáticos (WhatsApp/e-mail) e login do dono no
-   servidor, substituindo o armazenamento local desta demonstração.
+4. Ligue agenda, lista de espera, aniversariantes, lembretes automáticos
+   (WhatsApp/e-mail) e login do dono no servidor, substituindo o
+   armazenamento local desta demonstração. Nesta versão, as mensagens de
+   lembrete, encaixe e parabéns são texto pronto para copiar e enviar —
+   nada é enviado sozinho.
 5. Remova a faixa de "projeto demonstrativo" e publique na hospedagem do
    negócio, com o domínio dele.
 
@@ -105,7 +126,7 @@ node --test "tests/*.test.js"
 agenda-anti-falta/
 ├── index.html        # página completa (3 nichos, agenda, painel e área do dono)
 ├── estilo.css        # identidade visual escura premium, responsivo
-├── agenda-core.js    # regras: sinal, conflito, remarcação, lembretes, resumo
+├── agenda-core.js    # regras: sinal, conflito, remarcação, lembretes, lista de espera/encaixe, aniversário, resumo
 ├── script.js         # interface, agenda da semana e fluxo de reserva
 ├── seguranca.js/css  # área do dono (senha forte, 2 etapas, sessão, acessos)
 ├── sw.js             # cache do essencial (internet fraca)

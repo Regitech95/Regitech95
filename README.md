@@ -86,11 +86,31 @@ Portal que transforma planilhas em dashboards automáticos para vendas, contabil
 
 ### Agenda Anti-Falta — Agendamento com Sinal para Barbearia, Salão e Estética
 
-Sistema demonstrativo de agendamento com sinal anti-falta: agenda da semana por profissional, lembretes de confirmação, remarcação com crédito do sinal, painel do dono e área protegida com senha forte e verificação em duas etapas. Pagamento por Pix ou link seguro da operadora, sem armazenar dados de cartão. Regras centrais isoladas e cobertas por testes automatizados.
+Sistema demonstrativo de agendamento com sinal anti-falta: agenda da semana por profissional, lista de espera com encaixe automático quando um horário é cancelado, aniversariantes do mês, lembretes de confirmação, remarcação com crédito do sinal, painel do dono e área protegida com senha forte e verificação em duas etapas. Pagamento por Pix ou link seguro da operadora, sem armazenar dados de cartão. Regras centrais isoladas e cobertas por testes automatizados.
 
 <p>
   <a href="https://github.com/Regitech95/Regitech95/tree/main/agenda-anti-falta">
     <img src="https://img.shields.io/badge/Ver%20c%C3%B3digo-181717?style=for-the-badge&logo=github&logoColor=white" alt="Ver código da Agenda Anti-Falta no GitHub" />
+  </a>
+</p>
+
+### Cardápio WhatsApp — Pedido sem Comissão de Delivery
+
+Cardápio digital demonstrativo para restaurantes e lanchonetes: busca, sacola, pedido mínimo, taxa de entrega por bairro, cupom de primeira compra, tempo estimado e pedido completo enviado para o WhatsApp do negócio. Pagamento por Pix ou link seguro da operadora, sem armazenar dados de cartão. Painel do dono protegido e regras cobertas por testes automatizados.
+
+<p>
+  <a href="https://github.com/Regitech95/Regitech95/tree/main/cardapio-whatsapp">
+    <img src="https://img.shields.io/badge/Ver%20c%C3%B3digo-181717?style=for-the-badge&logo=github&logoColor=white" alt="Ver código do Cardápio WhatsApp no GitHub" />
+  </a>
+</p>
+
+### Fidelidade Digital — Pontos, Indicação e Avaliação no Google
+
+Clube de fidelidade demonstrativo para negócios locais: pontos por real gasto, níveis, resgate de prêmio, bônus por indicação após a primeira compra e convite honesto para avaliação no Google após o atendimento, oferecido a todos os clientes. Painel do dono protegido, exportação em CSV e regras cobertas por testes automatizados.
+
+<p>
+  <a href="https://github.com/Regitech95/Regitech95/tree/main/fidelidade-google">
+    <img src="https://img.shields.io/badge/Ver%20c%C3%B3digo-181717?style=for-the-badge&logo=github&logoColor=white" alt="Ver código da Fidelidade Digital no GitHub" />
   </a>
 </p>
 

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clube Aurora — Fidelidade e avaliação no Google</title>
+<meta name="description" content="Clube de fidelidade digital: pontos por real gasto, prêmio, indicação premiada e avaliação sincera no Google para negócios locais.">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="seguranca.css">
+</head>
+<body>
+
+<header class="topo">
+  <a class="marca" href="#inicio"><span class="marca-selo" aria-hidden="true">✦</span> Clube Aurora</a>
+  <nav class="topo-nav" aria-label="Seções da página">
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#participar">Participar</a>
+    <a href="#avaliar">Avaliar</a>
+    <a href="#para-o-dono">Para o dono</a>
+  </nav>
+  <a class="botao botao-claro topo-cta" href="#participar">Entrar no clube</a>
+</header>
+
+<main id="inicio">
+
+  <!-- ======================= HERO ======================= -->
+  <section class="hero">
+    <div class="hero-texto">
+      <p class="selo">Fidelidade digital + avaliação no Google</p>
+      <h1>Cliente que volta, <em>ponto que acumula</em>, avaliação que aparece.</h1>
+      <p class="hero-sub">Um clube de fidelidade simples para barbearia, salão, estética, loja ou
+      restaurante: o cliente junta pontos a cada compra ou atendimento, troca por prêmio,
+      indica amigos e é convidado — sempre, sem filtro — a avaliar o negócio no Google.</p>
+      <div class="hero-acoes">
+        <a class="botao botao-dourado" href="#participar">Quero participar</a>
+        <a class="botao botao-contorno" href="#para-o-dono">Ver o painel do dono</a>
+      </div>
+      <ul class="hero-provas">
+        <li><strong data-cfg="regraPontosCurta">1 ponto por R$ 1</strong><span>regra clara, sem letra miúda</span></li>
+        <li><strong data-cfg="premioCusto">200 pontos</strong><span data-cfg="premioNomeCurto">valem o prêmio do clube</span></li>
+        <li><strong>+<span data-cfg="bonusIndicado">50</span> pontos</strong><span>para quem indica e para quem é indicado</span></li>
+      </ul>
+    </div>
+
+    <div class="cartao-cliente" aria-label="Exemplo de cartão do clube">
+      <div class="cartao-topo">
+        <span>✦ Clube Aurora</span>
+        <span class="cartao-nivel">Nível Ouro</span>
+      </div>
+      <p class="cartao-saldo"><strong>340</strong> pontos</p>
+      <div class="progresso" aria-hidden="true"><span style="width:68%"></span></div>
+      <p class="cartao-meta">Faltam 160 pontos para o nível Diamante · prêmio já liberado 🎁</p>
+      <div class="cartao-rodape">
+        <span>Código de indicação<br><strong>AURORA-7K2P</strong></span>
+        <span class="cartao-estrelas" aria-label="Avaliação no Google">★★★★★<br><small>avalie no Google</small></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= COMO FUNCIONA ======================= -->
+  <section class="secao" id="como-funciona">
+    <p class="selo selo-escuro">Como funciona</p>
+    <h2>Três passos para o cliente, zero papelzinho perdido</h2>
+    <div class="passos">
+      <article class="passo">
+        <span class="passo-numero">1</span>
+        <h3>Cadastra nome e WhatsApp</h3>
+        <p>Só isso. Sem aplicativo para baixar, sem senha para esquecer no caixa.
+        Cada cliente recebe um código de indicação próprio.</p>
+      </article>
+      <article class="passo">
+        <span class="passo-numero">2</span>
+        <h3>Junta pontos a cada visita</h3>
+        <p id="regra-pontos">1 ponto por real gasto; a fração de ponto é descartada. Ex.: R$ 49,90 = 49 pontos.</p>
+        <p>Bronze, Prata, Ouro e Diamante: o nível sobe pelo total já ganho e
+        <strong>nunca cai</strong> quando o prêmio é resgatado.</p>
+      </article>
+      <article class="passo">
+        <span class="passo-numero">3</span>
+        <h3>Troca por prêmio e indica</h3>
+        <p>Ao juntar <strong data-cfg="premioCusto">200 pontos</strong>, o cliente resgata
+        <strong data-cfg="premioNome">R$ 20 de desconto</strong> e recebe um código único,
+        que o dono confere e baixa uma única vez.</p>
+        <p>Indicou um amigo? Na primeira compra dele, <strong>os dois</strong> ganham
+        <strong><span data-cfg="bonusIndicado">50</span> pontos</strong> de bônus.</p>
+      </article>
+    </div>
+
+    <div class="niveis" aria-label="Níveis do clube">
+      <div class="nivel nivel-bronze"><strong>Bronze</strong><span>a partir de 0 ponto</span></div>
+      <div class="nivel nivel-prata"><strong>Prata</strong><span>a partir de 200 pontos</span></div>
+      <div class="nivel nivel-ouro"><strong>Ouro</strong><span>a partir de 500 pontos</span></div>
+      <div class="nivel nivel-diamante"><strong>Diamante</strong><span>a partir de 1.000 pontos</span></div>
+    </div>
+  </section>
+
+  <!-- ======================= PARTICIPAR / MINHA CONTA ======================= -->
+  <section class="secao secao-clara" id="participar">
+    <p class="selo selo-escuro">Participar</p>
+    <h2>Entre para o clube em menos de um minuto</h2>
+
+    <div class="grade-dupla">
+      <form class="cartao-form" id="form-cadastro" novalidate>
+        <h3>Novo no clube</h3>
+        <label>Seu nome
+          <input type="text" id="cad-nome" autocomplete="name" placeholder="Ex.: Maria Silva" required>
+        </label>
+        <label>Seu WhatsApp (com DDD)
+          <input type="tel" id="cad-whats" autocomplete="tel" inputmode="tel"
+                 placeholder="(11) 98765-4321" required>
+        </label>
+        <label>Código de indicação <span class="opcional">(se alguém te indicou)</span>
+          <input type="text" id="cad-codigo" placeholder="Ex.: MARI-7K2P" autocapitalize="characters">
+        </label>
+        <label class="consentimento">
+          <input type="checkbox" id="cad-consent">
+          <span>Autorizo o uso do meu nome e WhatsApp só para o clube de fidelidade
+          (pontos, prêmios e avisos do clube), conforme a LGPD. Posso sair quando quiser.</span>
+        </label>
+        <p class="erro" id="cad-erro" role="alert" hidden></p>
+        <button type="submit" class="botao botao-dourado botao-largo">Cadastrar e ganhar meu código</button>
+        <p class="ajuda">O bônus de indicação (<span data-cfg="bonusIndicado">50</span> pontos para você e
+        <span data-cfg="bonusIndicador">50</span> para quem indicou) libera na sua primeira
+        compra ou atendimento registrado — é o que evita cadastro falso só para farmar ponto.</p>
+      </form>
+
+      <div class="cartao-form">
+        <h3>Já sou cliente</h3>
+        <form id="form-entrar" novalidate>
+          <label>WhatsApp cadastrado
+            <input type="tel" id="ent-whats" autocomplete="tel" inputmode="tel"
+                   placeholder="(11) 98765-4321" required>
+          </label>
+          <p class="erro" id="ent-erro" role="alert" hidden></p>
+          <button type="submit" class="botao botao-escuro botao-largo">Ver meu saldo e histórico</button>
+        </form>
+        <p class="ajuda">Demonstração: o saldo abre só com o WhatsApp, neste aparelho.
+        Num projeto real, o acesso é confirmado por código enviado ao WhatsApp do cliente,
+        para ninguém ver ou gastar os pontos de outra pessoa.</p>
+        <div class="mini-premio">
+          <span aria-hidden="true">🎁</span>
+          <p><strong>Prêmio atual:</strong> <span data-cfg="premioNome">R$ 20 de desconto</span>
+          por <strong data-cfg="premioCusto">200 pontos</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Minha conta -->
+    <div class="minha-conta" id="minha-conta" hidden>
+      <div class="conta-cabecalho">
+        <div>
+          <p class="selo selo-escuro">Minha conta</p>
+          <h3 id="conta-nome">—</h3>
+          <p class="ajuda" id="conta-whats">—</p>
+        </div>
+        <span class="conta-nivel" id="conta-nivel">Bronze</span>
+      </div>
+      <div class="conta-numeros">
+        <div><strong id="conta-saldo">0</strong><span>pontos de saldo</span></div>
+        <div><strong id="conta-total">0</strong><span>pontos já ganhos</span></div>
+        <div><strong id="conta-faltam-premio">—</strong><span>para o prêmio</span></div>
+      </div>
+      <div class="progresso progresso-escuro" aria-hidden="true"><span id="conta-progresso-bar" style="width:0%"></span></div>
+      <p class="ajuda" id="conta-progresso-texto"></p>
+
+      <div class="grade-dupla">
+        <div class="conta-bloco">
+          <h4>🎁 Resgatar prêmio</h4>
+          <p><span data-cfg="premioNome">R$ 20 de desconto</span> por
+             <strong data-cfg="premioCusto">200 pontos</strong>. Ao resgatar, você recebe um
+             código único para mostrar no caixa — ele vale uma única vez.</p>
+          <button type="button" class="botao botao-dourado" id="btn-resgatar">Resgatar agora</button>
+          <p class="sucesso" id="resgate-resultado" role="status" hidden></p>
+          <p class="erro" id="resgate-erro" role="alert" hidden></p>
+        </div>
+        <div class="conta-bloco">
+          <h4>🤝 Indique e ganhe</h4>
+          <p>Seu código único:</p>
+          <p class="codigo-grande" id="conta-codigo">—</p>
+          <p class="ajuda">Na primeira compra de quem você indicou, você ganha
+          <strong><span data-cfg="bonusIndicador">50</span> pontos</strong> e a pessoa ganha
+          <strong><span data-cfg="bonusIndicado">50</span> pontos</strong>.</p>
+          <div class="acoes-linha">
+            <button type="button" class="botao botao-escuro" id="btn-copiar-codigo">Copiar código</button>
+            <a class="botao botao-contorno-escuro" id="btn-indicar-whats" href="#" target="_blank" rel="noopener">Indicar pelo WhatsApp</a>
+          </div>
+          <p class="ajuda" id="copia-aviso" role="status"></p>
+        </div>
+      </div>
+
+      <h4>Histórico de pontos</h4>
+      <ul class="historico" id="conta-historico"></ul>
+      <button type="button" class="link-botao" id="btn-sair-conta">Sair desta conta neste aparelho</button>
+    </div>
+  </section>
+
+  <!-- ======================= AVALIAÇÃO GOOGLE ======================= -->
+  <section class="secao avaliacao" id="avaliar">
+    <p class="selo">Depois do atendimento</p>
+    <h2>Como foi sua experiência?</h2>
+    <p class="avaliacao-sub">Dê sua nota aqui para a gente saber — e, se quiser, conte também
+    no Google. <strong>O convite para avaliar no Google é o mesmo para todo mundo</strong>,
+    tenha a nota sido alta ou baixa: avaliação sincera ajuda o negócio a melhorar e ajuda
+    outras pessoas a escolher. Sem filtro, sem “só quem gostou avalia”.</p>
+
+    <form class="cartao-avaliacao" id="form-avaliacao" novalidate>
+      <div class="estrelas" role="radiogroup" aria-label="Sua nota de 1 a 5">
+        <button type="button" class="estrela" data-nota="1" aria-pressed="false" aria-label="1 estrela">★</button>
+        <button type="button" class="estrela" data-nota="2" aria-pressed="false" aria-label="2 estrelas">★</button>
+        <button type="button" class="estrela" data-nota="3" aria-pressed="false" aria-label="3 estrelas">★</button>
+        <button type="button" class="estrela" data-nota="4" aria-pressed="false" aria-label="4 estrelas">★</button>
+        <button type="button" class="estrela" data-nota="5" aria-pressed="false" aria-label="5 estrelas">★</button>
+      </div>
+      <p class="nota-texto" id="nota-texto" role="status">Toque nas estrelas para dar sua nota.</p>
+      <label class="campo-claro">Quer contar o que aconteceu? <span class="opcional">(opcional, fica só com o dono)</span>
+        <textarea id="av-comentario" rows="3" maxlength="500"
+          placeholder="Ex.: atendimento rápido, ambiente limpo… ou o que não foi bom."></textarea>
+      </label>
+      <p class="erro" id="av-erro" role="alert" hidden></p>
+      <button type="submit" class="botao botao-dourado botao-largo">Enviar minha nota</button>
+
+      <div class="av-resultado" id="av-resultado" hidden>
+        <p id="av-resultado-texto"></p>
+        <div class="acoes-linha acoes-centro">
+          <a class="botao botao-google" id="av-google-link" href="#" target="_blank" rel="noopener">
+            <span aria-hidden="true">G</span> Avaliar no Google</a>
+          <a class="botao botao-contorno" id="av-whats-link" href="#" target="_blank" rel="noopener">
+            Falar com o negócio no WhatsApp</a>
+        </div>
+        <p class="ajuda ajuda-clara">Os dois caminhos ficam abertos para qualquer nota.
+        Ninguém ganha ponto ou desconto em troca de avaliação positiva — isso também é regra do Google.</p>
+      </div>
+    </form>
+  </section>
+
+  <!-- ======================= PARA O DONO ======================= -->
+  <section class="secao" id="para-o-dono">
+    <p class="selo selo-escuro">Para o dono do negócio</p>
+    <h2>Cliente volta pelo ponto. Cliente novo chega pela avaliação.</h2>
+    <div class="passos">
+      <article class="passo">
+        <h3>🔁 Retorno sem desconto maluco</h3>
+        <p>Em vez de baixar preço para todo mundo, o prêmio premia quem já compra.
+        Você define a regra: pontos por real, custo e qual é o prêmio.</p>
+      </article>
+      <article class="passo">
+        <h3>⭐ Avaliação pedida do jeito certo</h3>
+        <p>Todo cliente atendido recebe o mesmo convite para o Google — nota interna
+        baixa vira conversa e correção, não filtro escondido. É assim que a reputação
+        cresce sem violar a política do Google.</p>
+      </article>
+      <article class="passo">
+        <h3>📋 Controle na palma da mão</h3>
+        <p>Painel protegido registra compra em R$, credita pontos na hora, baixa código
+        de resgate, valida indicação e exporta a lista de clientes em CSV.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ======================= PAINEL DO DONO (protegido) ======================= -->
+  <section class="secao secao-clara" id="painel-dono">
+    <p class="selo selo-escuro">Painel do dono</p>
+    <h2>Operação do clube</h2>
+    <p class="ajuda">Área demonstrativa protegida por senha forte e verificação em duas etapas
+    (login logo abaixo). Os dados de exemplo são fictícios e ficam só neste navegador.</p>
+
+    <div class="meu-dia-painel" hidden>
+      <div class="estatisticas">
+        <div><strong id="st-clientes">0</strong><span>clientes no clube</span></div>
+        <div><strong id="st-pontos">0</strong><span>pontos em circulação</span></div>
+        <div><strong id="st-resgates">0</strong><span>resgates aguardando uso</span></div>
+        <div><strong id="st-indicacoes">0</strong><span>indicações pendentes</span></div>
+        <div><strong id="st-avaliacoes">0</strong><span>avaliações solicitadas</span></div>
+        <div><strong id="st-nota-media">—</strong><span>nota interna média</span></div>
+      </div>
+
+      <div class="grade-dupla">
+        <form class="cartao-form" id="form-compra" novalidate>
+          <h3>Registrar compra / atendimento</h3>
+          <label>Cliente
+            <select id="compra-cliente" required></select>
+          </label>
+          <label>Valor em R$
+            <input type="text" id="compra-valor" inputmode="decimal" placeholder="Ex.: 49,90" required>
+          </label>
+          <label>O que foi <span class="opcional">(opcional)</span>
+            <input type="text" id="compra-descricao" maxlength="120" placeholder="Ex.: corte + barba">
+          </label>
+          <p class="ajuda" id="compra-previa"></p>
+          <p class="erro" id="compra-erro" role="alert" hidden></p>
+          <p class="sucesso" id="compra-resultado" role="status" hidden></p>
+          <button type="submit" class="botao botao-dourado botao-largo">Creditar pontos</button>
+          <p class="ajuda">Se for a primeira compra de um cliente indicado, o bônus dos dois
+          lados é creditado junto, automaticamente.</p>
+        </form>
+
+        <div class="cartao-form">
+          <h3>Validar resgate de prêmio</h3>
+          <form id="form-validar-resgate" novalidate>
+            <label>Código que o cliente mostrou
+              <input type="text" id="val-codigo" placeholder="Ex.: RES-7K2P9Q" autocapitalize="characters" required>
+            </label>
+            <p class="erro" id="val-erro" role="alert" hidden></p>
+            <p class="sucesso" id="val-resultado" role="status" hidden></p>
+            <button type="submit" class="botao botao-escuro botao-largo">Conferir e baixar código</button>
+          </form>
+          <h4 class="subtitulo-painel">Resgates aguardando uso</h4>
+          <ul class="lista-painel" id="resgates-pendentes"></ul>
+        </div>
+      </div>
+
+      <div class="grade-dupla">
+        <div class="cartao-form">
+          <h3>Indicações pendentes</h3>
+          <p class="ajuda">Bônus só libera na primeira compra registrada. Se reconhecer
+          cadastro falso ou combinado, cancele a indicação antes disso.</p>
+          <ul class="lista-painel" id="indicacoes-pendentes"></ul>
+        </div>
+
+        <form class="cartao-form" id="form-mensagem" novalidate>
+          <h3>Mensagem pós-atendimento (WhatsApp)</h3>
+          <label>Cliente
+            <select id="msg-cliente"></select>
+          </label>
+          <label>Pontos ganhos neste atendimento
+            <input type="number" id="msg-pontos" min="0" step="1" value="0">
+          </label>
+          <label>Mensagem pronta
+            <textarea id="msg-texto" rows="7" readonly></textarea>
+          </label>
+          <div class="acoes-linha">
+            <a class="botao botao-dourado" id="msg-whats-link" href="#" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+            <button type="button" class="botao botao-contorno-escuro" id="btn-copiar-msg">Copiar mensagem</button>
+          </div>
+          <p class="ajuda" id="msg-aviso" role="status"></p>
+        </form>
+      </div>
+
+      <div class="cartao-form">
+        <div class="cabecalho-lista">
+          <h3>Clientes, pontos e níveis</h3>
+          <button type="button" class="botao botao-escuro" id="btn-exportar-csv">Exportar CSV</button>
+        </div>
+        <div class="tabela-rolavel">
+          <table class="tabela-clientes">
+            <thead><tr>
+              <th>Cliente</th><th>WhatsApp</th><th>Código</th><th>Saldo</th>
+              <th>Total ganho</th><th>Nível</th><th>Indicado por</th><th>1ª compra</th>
+            </tr></thead>
+            <tbody id="clientes-tabela"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grade-dupla">
+        <div class="cartao-form">
+          <h3>Avaliações solicitadas</h3>
+          <p class="ajuda">Nota interna e comentário ficam com você; o link do Google foi
+          oferecido a todos, qualquer que fosse a nota.</p>
+          <ul class="lista-painel" id="avaliacoes-lista"></ul>
+        </div>
+        <div class="cartao-form">
+          <h3>Movimentações recentes</h3>
+          <ul class="lista-painel" id="historico-geral"></ul>
+        </div>
+      </div>
+
+      <form class="cartao-form" id="form-config" novalidate>
+        <h3>Regras do clube (configuração do dono)</h3>
+        <div class="grade-config">
+          <label>Pontos por real gasto
+            <input type="number" id="cfg-pontos-real" min="0.1" step="0.1" required>
+          </label>
+          <label>Arredondamento da fração
+            <select id="cfg-arredondamento">
+              <option value="baixo">Descartar fração (49,90 → 49)</option>
+              <option value="proximo">Mais perto (49,90 → 50)</option>
+              <option value="cima">Para cima (49,10 → 50)</option>
+            </select>
+          </label>
+          <label>Prêmio
+            <input type="text" id="cfg-premio-nome" maxlength="120" required>
+          </label>
+          <label>Custo do prêmio (pontos)
+            <input type="number" id="cfg-premio-custo" min="1" step="1" required>
+          </label>
+          <label>Bônus de quem é indicado
+            <input type="number" id="cfg-bonus-indicado" min="0" step="1" required>
+          </label>
+          <label>Bônus de quem indica
+            <input type="number" id="cfg-bonus-indicador" min="0" step="1" required>
+          </label>
+          <label class="config-larga">Link de avaliação do Google do negócio
+            <input type="url" id="cfg-google-url" placeholder="https://g.page/r/…/review" required>
+          </label>
+        </div>
+        <p class="ajuda">Nesta demonstração o link é fictício. No negócio real, cole aqui o link
+        de avaliação do Perfil da Empresa no Google — ele é oferecido a todos os clientes,
+        sem filtrar por nota.</p>
+        <p class="erro" id="cfg-erro" role="alert" hidden></p>
+        <p class="sucesso" id="cfg-resultado" role="status" hidden></p>
+        <button type="submit" class="botao botao-dourado">Salvar regras</button>
+      </form>
+
+      <p class="ajuda">Pagamento nunca passa por esta página: nada de número, validade ou CVV de
+      cartão. O cliente paga pelo Pix do negócio ou pelo link seguro da operadora de pagamento.</p>
+      <button type="button" class="link-botao" id="btn-reset-demo">Apagar os dados de demonstração deste aparelho</button>
+    </div>
+  </section>
+
+  <!-- ======================= ÁREA DO DONO (login) ======================= -->
+  <section class="area-dono" id="area-dono"
+           data-negocio="fidelidade-google-demo" data-nome="Clube Aurora" data-proteger="painel-dono">
+    <div class="area-dono-caixa">
+      <p class="area-dono-selo">Área do dono · demonstração</p>
+      <h2>Login protegido do painel</h2>
+      <div data-seguranca-corpo></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <p><strong>✦ Clube Aurora</strong> — marca fictícia de demonstração. Fidelidade digital e
+  avaliação no Google para negócios locais: barbearia, salão, estética, loja e restaurante.</p>
+  <p class="ajuda ajuda-clara">Demonstração sem servidor: cadastros, pontos e avaliações ficam
+  só neste navegador. Nenhum dado de cartão é pedido ou guardado.</p>
+</footer>
+
+<script src="fidelidade-core.js"></script>
+<script src="script.js"></script>
+<script src="seguranca.js"></script>
+</body>
+</html>

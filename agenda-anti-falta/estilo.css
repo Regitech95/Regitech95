@@ -74,7 +74,8 @@ legend{font-weight:800;padding:0 8px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 12px}
 .dot.livre{background:var(--verde)}.dot.ocupado{background:var(--vermelho)}.dot.passou{background:#666}
 label{display:block;margin:12px 0;font-weight:600}
-input{width:100%;margin-top:6px;padding:13px 14px;border-radius:12px;border:1px solid var(--linha);background:var(--fundo2);color:var(--texto);font-family:inherit;font-size:1rem}
+input,select{width:100%;margin-top:6px;padding:13px 14px;border-radius:12px;border:1px solid var(--linha);background:var(--fundo2);color:var(--texto);font-family:inherit;font-size:1rem}
+.dica{display:block;color:var(--suave);font-weight:400;margin-top:6px;font-size:.88rem}
 input:focus,.botao:focus,button:focus,a:focus{outline:3px solid rgba(232,180,90,.55);outline-offset:2px}
 .resumo{background:linear-gradient(160deg,#26231a,#1b1b24);border:1px solid #4a3a17;border-radius:var(--raio);padding:20px;margin:16px 0}
 .resumo table{width:100%;border-collapse:collapse}
@@ -96,5 +97,18 @@ input:focus,.botao:focus,button:focus,a:focus{outline:3px solid rgba(232,180,90,
 .config{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;align-items:end}
 footer{border-top:1px solid var(--linha);padding:28px clamp(16px,4vw,48px);color:var(--suave)}
 footer a{color:var(--ouro)}
+.legenda a{color:var(--ouro)}
+.lista-espera{margin-top:36px;border:1px dashed #4a3a17;border-radius:var(--raio);padding:24px;background:rgba(30,30,40,.45)}
+.lista-espera h3{margin-top:0;font-size:1.35rem}
+.espera-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 16px}
+.aviso-encaixe{background:#2a2113;border:1px solid var(--ouro2);border-radius:var(--raio);padding:18px 20px;margin:16px 0}
+.aviso-encaixe h4{margin:0 0 8px;color:var(--ouro)}
+.mensagem-pronta{width:100%;min-height:84px;border-radius:12px;border:1px solid var(--linha);background:var(--fundo2);color:var(--texto);padding:12px;font-family:inherit;margin:8px 0}
+.status.cancelado{color:var(--vermelho)}
+.status.aguardando{color:var(--ouro)}
+.status.encaixe-oferecido{color:#8ecbff}
+.status.encaixado{color:var(--verde)}
+.status.recusado{color:var(--suave)}
+.nichos button[aria-pressed="true"]{background:var(--ouro);color:#1a1408;border-color:var(--ouro)}
 @media (max-width:820px){.hero{grid-template-columns:1fr;padding-top:36px}.topo nav{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

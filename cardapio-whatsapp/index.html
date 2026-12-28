@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabor &amp; Brasa — Cardápio e pedido pelo WhatsApp</title>
+<meta name="description" content="Cardápio digital demonstrativo: monte o pedido, veja taxa por bairro e tempo estimado, e envie direto para o WhatsApp do restaurante, sem comissão de plataforma de delivery.">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="seguranca.css">
+</head>
+<body>
+<header class="topo">
+  <div class="topo-interno">
+    <p class="selo">Cardápio digital · pedido direto</p>
+    <h1>Sabor &amp; Brasa</h1>
+    <p class="subtitulo">Monte seu pedido aqui e envie para o nosso WhatsApp.
+      Sem comissão de plataforma de delivery: o pedido chega direto na cozinha.</p>
+    <ul class="vantagens">
+      <li id="vantagem-minimo">Pedido mínimo em produtos</li>
+      <li>Cupom de primeira compra <strong>BEMVINDO10</strong> — 10% até R$ 15,00</li>
+      <li>Retirada no balcão grátis</li>
+      <li>Pagamento por Pix ou link seguro da operadora</li>
+    </ul>
+    <p class="aviso-demo">Página demonstrativa com marca e número fictícios.
+      Os valores e bairros são exemplos configuráveis pelo dono no painel abaixo.</p>
+  </div>
+</header>
+
+<main class="conteudo">
+  <section aria-labelledby="titulo-cardapio">
+    <div class="cabecalho-secao">
+      <h2 id="titulo-cardapio">Cardápio</h2>
+      <label class="busca">Buscar no cardápio
+        <input type="search" id="busca" placeholder="Ex.: picanha, suco, pudim…" autocomplete="off">
+      </label>
+    </div>
+    <nav class="categorias" id="categorias" aria-label="Categorias do cardápio"></nav>
+    <div id="cardapio"></div>
+    <p class="vazio" id="cardapio-vazio" hidden>Nenhum item encontrado para essa busca.</p>
+  </section>
+
+  <section class="pedido" aria-labelledby="titulo-pedido">
+    <h2 id="titulo-pedido">Seu pedido</h2>
+    <div id="carrinho"></div>
+
+    <form id="checkout" novalidate>
+      <fieldset>
+        <legend>Como você quer receber?</legend>
+        <label class="opcao"><input type="radio" name="modo" value="entrega" checked> Entrega no meu bairro</label>
+        <label class="opcao"><input type="radio" name="modo" value="retirada"> Retirada no balcão (grátis)</label>
+      </fieldset>
+
+      <div id="bloco-entrega">
+        <label class="campo">Bairro
+          <select id="bairro"></select>
+        </label>
+        <label class="campo">Endereço completo
+          <input type="text" id="endereco" placeholder="Rua, número, complemento, referência" autocomplete="street-address">
+        </label>
+      </div>
+
+      <div class="grade-2">
+        <label class="campo">Seu nome
+          <input type="text" id="cliente-nome" placeholder="Como a cozinha te chama" autocomplete="name">
+        </label>
+        <label class="campo">Seu WhatsApp (com DDD)
+          <input type="tel" id="cliente-whatsapp" placeholder="(11) 98765-4321" autocomplete="tel" inputmode="tel">
+        </label>
+      </div>
+
+      <label class="campo">Cupom de primeira compra
+        <span class="campo-linha">
+          <input type="text" id="cupom" placeholder="BEMVINDO10" autocomplete="off">
+          <button type="button" class="botao botao-claro" id="aplicar-cupom">Aplicar</button>
+        </span>
+      </label>
+      <p class="ajuda" id="cupom-ajuda">10% de desconto nos produtos, até R$ 15,00, uma vez por WhatsApp.</p>
+
+      <fieldset>
+        <legend>Pagamento</legend>
+        <label class="opcao"><input type="radio" name="pagamento" value="pix" checked>
+          Pix do negócio — chave aparece abaixo e o comprovante vai na conversa</label>
+        <label class="opcao"><input type="radio" name="pagamento" value="link-operadora">
+          Cartão pelo link seguro da operadora — os dados do cartão ficam só na página da operadora</label>
+        <div class="pagamento-info" id="pagamento-info"></div>
+        <p class="ajuda"><strong>Esta página nunca pede número, validade ou CVV de cartão.</strong>
+          Se alguém pedir isso fora da página da operadora, não envie.</p>
+      </fieldset>
+
+      <label class="campo">Observação geral do pedido (opcional)
+        <textarea id="observacao-geral" rows="2" placeholder="Ex.: tocar a campainha, deixar na portaria…"></textarea>
+      </label>
+
+      <div class="resumo" id="resumo" aria-live="polite"></div>
+      <div class="minimo-progresso" id="minimo-progresso" hidden>
+        <div class="minimo-barra"><span id="minimo-barra-preenchida"></span></div>
+        <p class="ajuda" id="minimo-texto"></p>
+      </div>
+      <p class="erro" id="checkout-erro" role="alert" hidden></p>
+      <button type="submit" class="botao botao-principal botao-grande" id="enviar-pedido">
+        Enviar pedido para o WhatsApp do restaurante
+      </button>
+      <p class="ajuda">Ao enviar, o WhatsApp abre com a mensagem do pedido pronta.
+        O restaurante confirma itens, tempo e pagamento na conversa antes de preparar.</p>
+    </form>
+  </section>
+
+  <section id="painel-dono" aria-labelledby="titulo-painel">
+    <div class="meu-dia-painel painel-dono">
+      <p class="selo">Área do dono</p>
+      <h2 id="titulo-painel">Painel do restaurante</h2>
+      <p class="ajuda">Nesta demonstração, pedidos de teste, cupons e ajustes ficam
+        só neste navegador. Num projeto real, ficam no servidor do negócio.</p>
+      <div class="estatisticas" id="estatisticas"></div>
+
+      <h3>Pedidos de teste recentes</h3>
+      <div id="pedidos-teste"></div>
+
+      <h3>Cupons de primeira compra usados</h3>
+      <div id="cupons-usados"></div>
+
+      <h3>Ajustar operação</h3>
+      <form id="form-ajustes">
+        <div class="grade-3">
+          <label class="campo">Pedido mínimo (R$)
+            <input type="text" id="ajuste-minimo" inputmode="decimal">
+          </label>
+          <label class="campo">Preparo base (min)
+            <input type="number" id="ajuste-preparo" min="1" max="240">
+          </label>
+          <label class="campo">Pedidos na fila
+            <input type="number" id="ajuste-fila" min="0" max="50">
+          </label>
+        </div>
+        <div id="ajustes-bairros"></div>
+        <p class="erro" id="ajustes-erro" role="alert" hidden></p>
+        <p class="sucesso" id="ajustes-sucesso" role="status" hidden></p>
+        <button type="submit" class="botao botao-principal">Salvar ajustes nesta demonstração</button>
+        <button type="button" class="botao botao-claro" id="restaurar-demo">Restaurar exemplos</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="area-dono" id="area-dono"
+           data-negocio="cardapio-whatsapp-sabor-brasa"
+           data-nome="Sabor &amp; Brasa"
+           data-proteger="painel-dono">
+    <div class="area-dono-caixa">
+      <p class="area-dono-selo">Segurança do dono</p>
+      <h2>Login do dono</h2>
+      <div data-seguranca-corpo></div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Sabor &amp; Brasa — marca fictícia de demonstração. Cardápio, preços, bairros,
+    chave Pix e WhatsApp são exemplos configuráveis para cada restaurante ou lanchonete.</p>
+</footer>
+
+<div class="barra-carrinho" id="barra-carrinho" hidden>
+  <span id="barra-carrinho-texto"></span>
+  <a class="botao botao-principal" href="#titulo-pedido">Ver pedido</a>
+</div>
+
+<script src="cardapio-core.js"></script>
+<script src="script.js"></script>
+<script src="seguranca.js"></script>
+</body>
+</html>

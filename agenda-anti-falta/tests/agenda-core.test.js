@@ -67,6 +67,116 @@ test("mensagens trazem serviço, sinal e regra de remarcação", () => {
   assert.match(core.mensagemConfirmacao(reserva, "Studio Vitta"), /crédito/);
 });
 
+const esperaBase = {
+  id: "e1", cliente: "Bia", whatsapp: "(11) 98765-4321", servico: "Corte",
+  profissional: "Rafa", profissionalId: "p1", data: "2027-01-10",
+  horario: "10:00", duracaoMin: 45, precoCentavos: 6000,
+  status: "aguardando", criadoEm: "2027-01-01T10:00:00.000Z"
+};
+
+test("lista de espera valida nome, WhatsApp, data, horário e cartão", () => {
+  const ok = core.validarEntradaListaEspera({ ...esperaBase, aniversario: "15/03" });
+  assert.equal(ok.ok, true);
+  assert.equal(ok.entrada.whatsapp, "5511987654321");
+  assert.deepEqual(ok.entrada.aniversario, { dia: 15, mes: 3 });
+  assert.equal(ok.entrada.status, "aguardando");
+  assert.equal(core.validarEntradaListaEspera({ ...esperaBase, whatsapp: "123" }).ok, false);
+  assert.equal(core.validarEntradaListaEspera({ ...esperaBase, data: "2027-02-30" }).ok, false);
+  assert.equal(core.validarEntradaListaEspera({ ...esperaBase, horario: "25:00" }).ok, false);
+  assert.equal(core.validarEntradaListaEspera({ ...esperaBase, cliente: "4242 4242 4242 4242" }).ok, false);
+  assert.equal(core.validarEntradaListaEspera({ ...esperaBase, aniversario: "31/04" }).ok, false);
+});
+
+test("mesma pessoa não entra duas vezes na mesma vaga da lista", () => {
+  const entrada = core.validarEntradaListaEspera(esperaBase).entrada;
+  assert.equal(core.jaNaListaEspera([entrada], entrada), true);
+  assert.equal(core.jaNaListaEspera([entrada], { ...entrada, horario: "11:00" }), false);
+  assert.equal(core.jaNaListaEspera([{ ...entrada, status: "recusado" }], entrada), false);
+});
+
+test("encaixe respeita profissional, data, janela e duração da vaga", () => {
+  const vaga = { id: "r1", profissionalId: "p1", data: "2027-01-10", horario: "10:00", duracaoMin: 60 };
+  assert.equal(core.compativelComVaga(esperaBase, vaga), true);
+  assert.equal(core.compativelComVaga({ ...esperaBase, horario: "11:00" }, vaga), true); // dentro da janela de 60 min
+  assert.equal(core.compativelComVaga({ ...esperaBase, horario: "11:30" }, vaga), false);
+  assert.equal(core.compativelComVaga({ ...esperaBase, horario: "11:30" }, vaga, { listaEsperaJanelaMinutos: 90 }), true);
+  assert.equal(core.compativelComVaga({ ...esperaBase, profissionalId: "p2" }, vaga), false);
+  assert.equal(core.compativelComVaga({ ...esperaBase, data: "2027-01-11" }, vaga), false);
+  assert.equal(core.compativelComVaga({ ...esperaBase, duracaoMin: 90 }, vaga), false); // não cabe na vaga
+  assert.equal(core.compativelComVaga({ ...esperaBase, status: "encaixado" }, vaga), false);
+});
+
+test("cancelamento promove o primeiro compatível da fila, sem mexer nos outros", () => {
+  const vaga = { id: "r1", profissionalId: "p1", data: "2027-01-10", horario: "10:00", duracaoMin: 60 };
+  const fila = [
+    { ...esperaBase, id: "e0", cliente: "Outra data", data: "2027-01-12", criadoEm: "2027-01-01T09:00:00.000Z" },
+    { ...esperaBase, id: "e2", cliente: "Caio", horario: "10:30", criadoEm: "2027-01-01T11:00:00.000Z" },
+    { ...esperaBase }
+  ];
+  const r = core.promoverListaEspera(fila, vaga, { negocio: "Studio Vitta", agora: "2027-01-09T12:00:00" });
+  assert.equal(r.promovido.id, "e1"); // entrou antes do Caio
+  assert.equal(r.promovido.status, "encaixe-oferecido");
+  assert.equal(r.promovido.encaixeHorario, "10:00");
+  assert.equal(r.promovido.encaixeReservaCanceladaId, "r1");
+  assert.match(r.mensagem, /Abriu um horário/);
+  assert.match(r.mensagem, /QUERO/);
+  assert.match(r.mensagem, /sinal/);
+  assert.equal(fila[2].status, "aguardando"); // lista original intacta
+  assert.equal(r.lista.find((i) => i.id === "e2").status, "aguardando");
+
+  const sem = core.promoverListaEspera(fila, { ...vaga, profissionalId: "p9" }, {});
+  assert.equal(sem.promovido, null);
+  assert.equal(sem.mensagem, null);
+});
+
+test("resumo da lista conta aguardando, oferecidos e encaixados", () => {
+  const r = core.resumoListaEspera([
+    esperaBase,
+    { ...esperaBase, id: "e2", status: "encaixe-oferecido" },
+    { ...esperaBase, id: "e3", status: "encaixado" },
+    { ...esperaBase, id: "e4", status: "recusado" }
+  ]);
+  assert.deepEqual(r, { aguardando: 1, encaixeOferecido: 1, encaixados: 1 });
+  assert.match(core.mensagemListaEspera(esperaBase, "Studio Vitta"), /lista de espera/);
+});
+
+test("aniversário é opcional, só dia/mês, e 29/02 é aceito", () => {
+  assert.equal(core.validarAniversario("").vazio, true);
+  assert.equal(core.validarAniversario(null).vazio, true);
+  assert.deepEqual(core.validarAniversario("5/3").aniversario, { dia: 5, mes: 3 });
+  assert.equal(core.validarAniversario("29/02").ok, true);
+  assert.equal(core.validarAniversario("31/04").ok, false);
+  assert.equal(core.validarAniversario("15/13").ok, false);
+  assert.equal(core.validarAniversario("15/03/1990").ok, false);
+});
+
+test("aniversariantes do mês e da semana, sem duplicar a mesma pessoa", () => {
+  const clientes = [
+    { cliente: "Ana", whatsapp: "5511987654321", aniversario: { dia: 12, mes: 1 } },
+    { cliente: "Ana", whatsapp: "5511987654321", aniversario: { dia: 12, mes: 1 } }, // reserva + lista
+    { cliente: "Beto", whatsapp: "5511911112222", aniversario: { dia: 28, mes: 1 } },
+    { cliente: "Cida", whatsapp: "5511933334444", aniversario: { dia: 2, mes: 2 } },
+    { cliente: "Sem data", whatsapp: "5511955556666", aniversario: null }
+  ];
+  const mes = core.aniversariantes(clientes, "2027-01-10T12:00:00", "mes");
+  assert.deepEqual(mes.map((c) => c.cliente), ["Ana", "Beto"]);
+  assert.equal(mes[0].aniversarioTexto, "12/01");
+  const semana = core.aniversariantes(clientes, "2027-01-30T12:00:00", "semana");
+  assert.deepEqual(semana.map((c) => c.cliente), ["Cida"]); // atravessa o mês
+  assert.equal(semana[0].ocorrenciaIso, "2027-02-02");
+});
+
+test("parabéns só promete benefício se o dono configurou um", () => {
+  const sem = core.mensagemAniversario({ cliente: "Ana" }, "Studio Vitta", {});
+  assert.match(sem, /Feliz aniversário, Ana/);
+  assert.doesNotMatch(sem, /desconto|%|benefício/i);
+  const com = core.mensagemAniversario({ cliente: "Ana" }, "Studio Vitta",
+    { aniversarioBeneficio: "um tratamento de brinde no mês do aniversário" });
+  assert.match(com, /tratamento de brinde/);
+  assert.equal(core.normalizarConfig({ aniversarioBeneficio: "  x  " }).aniversarioBeneficio, "x");
+  assert.equal(core.normalizarConfig({ listaEsperaJanelaMinutos: 9999 }).listaEsperaJanelaMinutos, 720);
+});
+
 test("resumo do dia soma sinal recebido e valor a receber", () => {
   const reservas = [
     { ...base, precoCentavos: 6000, sinalCentavos: 1800 },
