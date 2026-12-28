@@ -84,6 +84,16 @@ Portal que transforma planilhas em dashboards automáticos para vendas, contabil
   </a>
 </p>
 
+### Agenda Anti-Falta — Agendamento com Sinal para Barbearia, Salão e Estética
+
+Sistema demonstrativo de agendamento com sinal anti-falta: agenda da semana por profissional, lembretes de confirmação, remarcação com crédito do sinal, painel do dono e área protegida com senha forte e verificação em duas etapas. Pagamento por Pix ou link seguro da operadora, sem armazenar dados de cartão. Regras centrais isoladas e cobertas por testes automatizados.
+
+<p>
+  <a href="https://github.com/Regitech95/Regitech95/tree/main/agenda-anti-falta">
+    <img src="https://img.shields.io/badge/Ver%20c%C3%B3digo-181717?style=for-the-badge&logo=github&logoColor=white" alt="Ver código da Agenda Anti-Falta no GitHub" />
+  </a>
+</p>
+
 ## O que estou estudando
 
 - Desenvolvimento web com HTML, CSS e JavaScript

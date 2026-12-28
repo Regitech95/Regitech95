@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda Anti-Falta — sinal, lembrete e agenda por profissional</title>
+<meta name="description" content="Sistema demonstrativo de agendamento para barbearia, salão e estética: sinal anti-falta por Pix ou link seguro da operadora, lembretes, agenda semanal por profissional e área do dono protegida.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="seguranca.css">
+</head>
+<body>
+<a class="pular" href="#agendar">Pular para o agendamento</a>
+<div class="faixa-demo">Projeto demonstrativo — marca, profissionais, preços e horários são fictícios. Nenhum pagamento real é feito nesta página.</div>
+
+<header class="topo">
+  <a class="marca" href="#inicio"><span class="marca-icone" aria-hidden="true">✦</span> Studio Vitta</a>
+  <nav aria-label="Principal">
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#agendar">Agendar</a>
+    <a href="#meu-dia">Área do dono</a>
+  </nav>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="hero-texto">
+      <p class="selo">Barbearia · Salão · Estética</p>
+      <h1>Horário marcado é horário <em>respeitado</em>.</h1>
+      <p class="hero-sub">O cliente reserva, paga um sinal pequeno para garantir o horário e recebe lembrete antes. Quem precisa trocar, remarca com um toque — e a cadeira não fica vazia.</p>
+      <div class="hero-acoes">
+        <a class="botao botao-principal" href="#agendar">Ver horários livres</a>
+        <a class="botao botao-claro" href="#como-funciona">Como o sinal funciona</a>
+      </div>
+      <ul class="hero-provas">
+        <li><strong>Sinal abatido</strong> no atendimento</li>
+        <li><strong>Lembrete</strong> 24h e 2h antes</li>
+        <li><strong>Remarcação</strong> sem constrangimento</li>
+      </ul>
+    </div>
+    <div class="hero-painel" aria-label="Resumo demonstrativo do dia">
+      <p class="painel-titulo">Hoje na agenda</p>
+      <div class="painel-linha"><span>10:00 · Corte com Rafa</span><b class="ok">sinal pago</b></div>
+      <div class="painel-linha"><span>11:30 · Barba com Rafa</span><b class="ok">confirmado</b></div>
+      <div class="painel-linha"><span>14:00 · Coloração com Lívia</span><b class="espera">aguardando sinal</b></div>
+      <div class="painel-linha"><span>16:00 · Limpeza de pele com Maya</span><b class="ok">sinal pago</b></div>
+      <p class="painel-nota">Exemplo ilustrativo. No negócio real, esta tela mostra a agenda verdadeira de cada profissional.</p>
+    </div>
+  </section>
+
+  <section id="como-funciona" class="secao">
+    <h2>Como o anti-falta funciona</h2>
+    <div class="passos">
+      <article><span>1</span><h3>Reserva em 1 minuto</h3><p>Serviço, profissional e horário livre da semana — sem ligar e sem esperar resposta.</p></article>
+      <article><span>2</span><h3>Sinal pequeno garante</h3><p>Um percentual do serviço, pago por Pix ou no link seguro da operadora. É abatido no dia.</p></article>
+      <article><span>3</span><h3>Lembrete com saída fácil</h3><p>24h e 2h antes o cliente confirma ou remarca. Remarcando no prazo, o sinal vira crédito.</p></article>
+      <article><span>4</span><h3>Dono enxerga tudo</h3><p>Quem confirmou, quem está aguardando sinal e quanto já está protegido na agenda.</p></article>
+    </div>
+    <p class="regra">Regra clara antes de pagar: remarque ou cancele até <strong>4 horas antes</strong> e o sinal vira crédito para o próximo horário. A política de falta é definida pelo negócio e aparece na confirmação — sem letra miúda escondida.</p>
+  </section>
+
+  <section id="agendar" class="secao agendar">
+    <h2>Agendar horário</h2>
+    <p class="secao-sub">Escolha o tipo de negócio para ver como a mesma agenda se adapta.</p>
+
+    <div class="nichos" role="tablist" aria-label="Tipo de negócio">
+      <button type="button" role="tab" data-nicho="barbearia" aria-selected="true">Barbearia</button>
+      <button type="button" role="tab" data-nicho="salao" aria-selected="false">Salão</button>
+      <button type="button" role="tab" data-nicho="estetica" aria-selected="false">Estética</button>
+    </div>
+
+    <form id="form-agenda" novalidate>
+      <fieldset>
+        <legend>1 · Serviço</legend>
+        <div id="lista-servicos" class="opcoes"></div>
+      </fieldset>
+      <fieldset>
+        <legend>2 · Profissional</legend>
+        <div id="lista-profissionais" class="opcoes"></div>
+      </fieldset>
+      <fieldset>
+        <legend>3 · Dia e horário livre</legend>
+        <div class="semana-nav">
+          <button type="button" id="semana-anterior">← Semana anterior</button>
+          <strong id="semana-rotulo"></strong>
+          <button type="button" id="semana-proxima">Próxima semana →</button>
+        </div>
+        <div id="grade-semana" class="grade-semana" aria-live="polite"></div>
+        <p class="legenda"><span class="dot livre"></span> livre <span class="dot ocupado"></span> ocupado <span class="dot passou"></span> já passou / fechado</p>
+      </fieldset>
+      <fieldset>
+        <legend>4 · Seus dados</legend>
+        <label>Nome
+          <input id="cliente-nome" name="nome" autocomplete="name" maxlength="80" required>
+        </label>
+        <label>WhatsApp com DDD
+          <input id="cliente-whatsapp" name="whatsapp" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(11) 98765-4321" required>
+        </label>
+        <label>Observação (opcional)
+          <input id="cliente-obs" name="obs" maxlength="160" placeholder="Ex.: primeira vez, alergia a produto…">
+        </label>
+      </fieldset>
+
+      <aside class="resumo" aria-live="polite">
+        <h3>Resumo</h3>
+        <div id="resumo-corpo">Escolha serviço, profissional e horário.</div>
+      </aside>
+
+      <p id="form-erro" class="erro" role="alert" hidden></p>
+      <button class="botao botao-principal botao-grande" type="submit">Reservar e pagar o sinal</button>
+      <p class="nota-pagamento">Pagamento do sinal: <strong>Pix do negócio</strong> ou <strong>link seguro da operadora</strong> (cartão só na página dela). Esta página nunca pede nem guarda número de cartão.</p>
+    </form>
+
+    <section id="confirmacao" class="confirmacao" hidden aria-live="polite"></section>
+  </section>
+
+  <section id="meu-dia" class="secao">
+    <h2>Meu dia — painel do dono</h2>
+    <p class="secao-sub">Visível só depois do login do dono, logo abaixo.</p>
+    <div data-protecao-aviso></div>
+    <div class="meu-dia-painel">
+      <div class="cartoes" id="cartoes-resumo"></div>
+      <h3>Reservas feitas nesta demonstração</h3>
+      <div id="lista-reservas"></div>
+      <div class="acoes-dono">
+        <button type="button" id="exportar-csv" class="botao">Exportar reservas (CSV)</button>
+        <button type="button" id="limpar-demo" class="botao botao-perigo">Apagar reservas de teste</button>
+      </div>
+      <h3>Configuração do sinal</h3>
+      <form id="form-config" class="config">
+        <label>Sinal (% do serviço) <input id="cfg-percentual" type="number" min="0" max="100" step="5"></label>
+        <label>Remarcar até (horas antes) <input id="cfg-remarcar" type="number" min="0" max="72" step="1"></label>
+        <button type="submit" class="botao">Salvar configuração</button>
+      </form>
+      <p class="nota-pagamento">Num negócio real, reservas, lembretes automáticos e confirmação de pagamento rodam no servidor, com o Pix/link da operadora conectado e aviso ao dono a cada reserva.</p>
+    </div>
+  </section>
+
+  <section class="area-dono" id="area-dono" data-negocio="agenda-anti-falta" data-nome="Studio Vitta" data-proteger="meu-dia" aria-labelledby="area-dono-titulo">
+    <div class="area-dono-caixa">
+      <p class="area-dono-selo">🔒 Área do dono (demonstrativa)</p>
+      <h2 id="area-dono-titulo">Segurança do dono e do pagamento</h2>
+      <p class="seg-texto">Senha forte, verificação em duas etapas, sessão que expira por inatividade, registro de acessos e desconectar de todos os aparelhos — e pagamento sem guardar cartão: Pix do negócio ou link seguro da operadora.</p>
+      <div data-seguranca-corpo>
+        <p class="seg-texto">Carregando a área do dono…</p>
+        <noscript><p class="seg-texto">Ative o JavaScript para testar o login do dono nesta demonstração.</p></noscript>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Studio Vitta — projeto demonstrativo de agenda com sinal anti-falta para barbearia, salão e estética.</p>
+  <p><a href="#agendar">Agendar</a> · <a href="#area-dono">Área do dono</a></p>
+</footer>
+
+<script src="agenda-core.js"></script>
+<script src="script.js"></script>
+<script src="seguranca.js"></script>
+</body>
+</html>
