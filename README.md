@@ -114,16 +114,6 @@ Clube de fidelidade demonstrativo para negócios locais: pontos por real gasto, 
   </a>
 </p>
 
-### VoltaCerto — Fila Diária de Retorno no WhatsApp
-
-Sistema demonstrativo de receita recuperada para negócios locais: todo dia mostra quem chamar, por quê e o que escrever — orçamento parado, retorno combinado, pós-serviço, pagamento pendente e cliente sumido — com mensagem pronta por nicho, reagendamento automático, relatório de receita recuperada e painel do dono protegido com senha forte e verificação em duas etapas. Pagamento por Pix ou link seguro da operadora, sem armazenar dados de cartão. Regras centrais isoladas e cobertas por testes automatizados.
-
-<p>
-  <a href="https://github.com/Regitech95/Regitech95/tree/main/voltacerto">
-    <img src="https://img.shields.io/badge/Ver%20c%C3%B3digo-181717?style=for-the-badge&logo=github&logoColor=white" alt="Ver código do VoltaCerto no GitHub" />
-  </a>
-</p>
-
 ## O que estou estudando
 
 - Desenvolvimento web com HTML, CSS e JavaScript
